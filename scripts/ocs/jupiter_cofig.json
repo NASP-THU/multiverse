@@ -1,0 +1,17 @@
+{
+  "num_hosts": 1024,
+  "gpu_per_host": 1,
+  "gpu_type": "H100",
+  "num_tor_switches": 128,
+  "hosts_per_tor": 8,
+  "num_agg_blocks": 32,
+  "tors_per_agg_block": 4,
+  "num_spine_switches": 64,
+  "num_ocs": 1,
+  "ocs_ports": 128,
+  "host_to_tor_bw": "100Gbps",
+  "tor_to_spine_bw": "100Gbps",
+  "ocs_link_bw": "400Gbps",
+  "latency": "1000ns",
+  "loss_rate": 0.0
+}

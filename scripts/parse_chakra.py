@@ -20,13 +20,13 @@ class Attribute:
             try:
                 self.int64Val = int(self.int64Val)
             except (ValueError, TypeError):
-                print(f"警告：无法将 int64Val '{self.int64Val}' 转换为整数。")
+                print(f"Warning: Unable to convert int64Val '{self.int64Val}' to integer.")
                 self.int64Val = None
         if isinstance(self.uint64Val, str):
             try:
                 self.uint64Val = int(self.uint64Val)
             except (ValueError, TypeError):
-                print(f"警告：无法将 uint64Val '{self.uint64Val}' 转换为整数。")
+                print(f"Warning: Unable to convert uint64Val '{self.uint64Val}' to integer.")
                 self.uint64Val = None
 
 @dataclass
@@ -43,14 +43,14 @@ class Node:
             try:
                 self.durationMicros = int(self.durationMicros)
             except (ValueError, TypeError):
-                print(f"警告：无法将 durationMicros '{self.durationMicros}' 转换为整数。")
+                print(f"Warning: Unable to convert durationMicros '{self.durationMicros}' to integer.")
                 self.durationMicros = 0
 
-# --- 解析 JSON 的辅助函数 ---
-# (保持和之前一样的定义)
+# --- Helper functions for parsing JSON ---
+# (Keep the same definition as before)
 
 def parse_attribute(attr_data: dict) -> Attribute:
-    """将字典解析为 Attribute 对象"""
+    """Parse dictionary to Attribute object"""
     name = attr_data.get("name")
     bool_val = attr_data.get("boolVal")
     uint32_val = attr_data.get("uint32Val")
@@ -69,12 +69,12 @@ def parse_attribute(attr_data: dict) -> Attribute:
         boolVal=bool_val,
         uint32Val=uint32_val,
         boolList=bool_list_obj,
-        int64Val=int64_val, # 传递给 __post_init__ 处理
-        uint64Val=uint64_val # 传递给 __post_init__ 处理
+        int64Val=int64_val, # Pass to __post_init__ for processing
+        uint64Val=uint64_val # Pass to __post_init__ for processing
     )
 
 def parse_node(node_data: dict) -> Node:
-    """将字典解析为 Node 对象"""
+    """Parse dictionary to Node object"""
     attributes = [parse_attribute(attr) for attr in node_data.get("attr", [])]
 
     return Node(
@@ -82,46 +82,46 @@ def parse_node(node_data: dict) -> Node:
         name=node_data.get("name"),
         type=node_data.get("type"),
         dataDeps=node_data.get("dataDeps"),
-        durationMicros=node_data.get("durationMicros"), # 传递给 __post_init__ 处理
+        durationMicros=node_data.get("durationMicros"), # Pass to __post_init__ for processing
         attr=attributes
     )
 
 def parse_json_data(json_string: str) -> List[Node]:
-    """解析 JSON 字符串并返回 Node 对象列表"""
+    """Parse JSON string and return list of Node objects"""
     try:
         data = json.loads(json_string)
         if not isinstance(data, list):
-            raise ValueError("JSON 顶层结构不是列表")
+            raise ValueError("JSON top-level structure is not a list")
         return [parse_node(node_data) for node_data in data]
     except json.JSONDecodeError as e:
-        print(f"JSON 解析错误: {e}")
+        print(f"JSON parsing error: {e}")
         return []
     except Exception as e:
-        print(f"解析过程中发生错误: {e}")
+        print(f"Error occurred during parsing: {e}")
         return []
 
 def test():
-    # 1. 定义 JSON 文件路径
-    #    请将 'your_file.json' 替换为你的实际文件名和路径
+    # 1. Define JSON file path
+    #    Please replace 'your_file.json' with your actual filename and path
     json_file_path = '/home/zhangran/madrona2/2/madrona_simple_example/scripts/input/npu.0.json'
-    parsed_nodes = [] # 初始化为空列表
+    parsed_nodes = [] # Initialize as empty list
 
-    # 2. 读取文件内容并解析
+    # 2. Read file content and parse
     try:
-        # 使用 'with' 语句确保文件被正确关闭
+        # Use 'with' statement to ensure file is properly closed
         with open(json_file_path, 'r', encoding='utf-8') as f:
             json_string_from_file = f.read()
-            # 调用之前的解析函数
+            # Call the previous parsing function
             parsed_nodes = parse_json_data(json_string_from_file)
 
     except FileNotFoundError:
-        print(f"错误：找不到文件 '{json_file_path}'")
+        print(f"Error: File '{json_file_path}' not found")
     except Exception as e:
-        print(f"读取或解析文件时发生错误: {e}")
+        print(f"Error occurred while reading or parsing file: {e}")
 
-    # 3. (如果解析成功) 打印解析结果进行验证
+    # 3. (If parsing successful) Print parsing results for verification
     if parsed_nodes:
-        print(f"成功从 '{json_file_path}' 加载并解析了 {len(parsed_nodes)} 个节点。\n")
+        print(f"Successfully loaded and parsed {len(parsed_nodes)} nodes from '{json_file_path}'.\n")
         for i, node in enumerate(parsed_nodes):
             print(f"--- Node {i} ---")
             print(f"ID: {node.id}")
@@ -141,10 +141,10 @@ def test():
                     value_type = type(value)
                 elif attr.int64Val is not None:
                     value = attr.int64Val
-                    value_type = type(value) # 验证是否为 int
+                    value_type = type(value) # Verify if it's int
                 elif attr.uint64Val is not None:
                     value = attr.uint64Val
-                    value_type = type(value) # 验证是否为 int
+                    value_type = type(value) # Verify if it's int
                 elif attr.boolList is not None:
                     value = attr.boolList.values
                     value_type = f"BoolList({type(value)})"
@@ -152,26 +152,26 @@ def test():
                 print(f"  - Name: {attr.name}, Value: {value} (Type: {value_type})")
             print("-" * 20)
 
-        # 访问特定节点和属性的示例
+        # Example of accessing specific nodes and attributes
         if len(parsed_nodes) > 0:
             first_node = parsed_nodes[0]
-            print(f"\n第一个节点的名称: {first_node.name}")
+            print(f"\nFirst node name: {first_node.name}")
             if len(first_node.attr) > 2 and first_node.attr[2].boolList:
-                print(f"第一个节点第三个属性的 boolList 值: {first_node.attr[2].boolList.values}")
+                print(f"First node's third attribute boolList values: {first_node.attr[2].boolList.values}")
     else:
-        print("未能成功解析节点数据。")
+        print("Failed to successfully parse node data.")
                 
 def Parse(json_file_path):
     try:
-        # 使用 'with' 语句确保文件被正确关闭
+        # Use 'with' statement to ensure file is properly closed
         with open(json_file_path, 'r', encoding='utf-8') as f:
             json_string_from_file = f.read()
-            # 调用之前的解析函数
+            # Call the previous parsing function
             parsed_nodes = parse_json_data(json_string_from_file)
             return parsed_nodes
     except FileNotFoundError:
-        print(f"错误：找不到文件 '{json_file_path}'")
+        print(f"Error: File '{json_file_path}' not found")
     except Exception as e:
-        print(f"读取或解析文件时发生错误: {e}")
+        print(f"Error occurred while reading or parsing file: {e}")
         
 # 2 int

@@ -1,0 +1,1 @@
+python /root/GAND4LLM/scripts/ocs/gen_tor_ocs_topo.py --config /root/GAND4LLM/scripts/ocs/tor_ocs_config.json  --output tor_ocs_topo.txt
