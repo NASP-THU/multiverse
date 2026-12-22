@@ -4,7 +4,6 @@ Multiverse 2.0​​ is a next-generation, GPU-accelerated AI/LLM training simul
 
 
 
-
 >  **Note:** In Multiverse 2.0, the system and network layers run within the same process, eliminating the need for shared memory communication between them.
 
   
