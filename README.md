@@ -9,8 +9,8 @@ All project paths below are relative to the repository. Run setup commands from 
 GPU execution requires Linux, an NVIDIA GPU, a compatible NVIDIA driver, CUDA 12.5 or newer, CMake 3.24 or newer, and a Python environment with PyTorch. CUDA 12.6 and CMake 3.27 have been used in the development environment.
 
 ```bash
-git clone --branch credited_cc https://github.com/ShawnshanksGui/multiverse-dev.git
-cd multiverse-dev
+git clone --branch main https://github.com/harnets/multiverse.git
+cd multiverse
 git submodule update --init --recursive
 
 python3 -m venv .venv
